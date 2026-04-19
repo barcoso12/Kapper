@@ -23,7 +23,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_GET['action']) && $_GET['ac
         
         $overall_discount_percent = floatval($input['overall_discount_percent'] ?? 0);
         $overall_discount_peso    = floatval($input['overall_discount_peso'] ?? 0);
-        $order_type = $input['order_type'] ?? 'Dine In';
+        $order_type = $input['order_type'] ?? 'Cash';
 
         if ($user_id <= 0 || empty($cart) || empty($payments)) {
             throw new Exception("Invalid checkout data (User: $user_id, Cart Items: " . count($cart) . ")");
@@ -416,12 +416,12 @@ body{background:#2f3438;color:#ddd;}
     <div class="cart-panel">
         <h5 class="text-warning mb-1">Cart</h5>
         <div class="btn-group w-100 mb-1" role="group">
-            <input type="radio" class="btn-check" name="order_type" id="typeDineIn" value="Dine In" checked>
-            <label class="btn btn-outline-warning btn-sm" for="typeDineIn">Dine In</label>
-            <input type="radio" class="btn-check" name="order_type" id="typeTakeOut" value="Take Out">
-            <label class="btn btn-outline-warning btn-sm" for="typeTakeOut">Take Out</label>
+            <input type="radio" class="btn-check" name="order_type" id="typeCash" value="Cash" checked>
+            <label class="btn btn-outline-warning btn-sm" for="typeCash">Cash</label>
+            <input type="radio" class="btn-check" name="order_type" id="typeCharge" value="Charge">
+            <label class="btn btn-outline-warning btn-sm" for="typeCharge">Charge</label>
         </div>
-        <div class="text-center mb-1"><span class="text-light">Type: <strong id="orderTypeLabel" class="text-warning">Dine In</strong></span></div>
+        <div class="text-center mb-1"><span class="text-light">Type: <strong id="orderTypeLabel" class="text-warning">Cash</strong></span></div>
 
         <!-- CUSTOMER SECTION -->
         <div id="customer-section" class="p-1 mb-1 border border-secondary rounded">
@@ -849,6 +849,12 @@ function filterCategory(cat){
         it.style.display = (currentCategory === 'all' || it.dataset.cat === currentCategory) ? 'block' : 'none';
     });
 }
+
+document.querySelectorAll('input[name="order_type"]').forEach(radio => {
+    radio.addEventListener('change', (e) => {
+        document.getElementById('orderTypeLabel').textContent = e.target.value;
+    });
+});
 
 // --- CLOCK ---
 function updateClock() {
